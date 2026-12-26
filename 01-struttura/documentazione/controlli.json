@@ -1,0 +1,34 @@
+{
+  "albums": {
+    "2023": {
+      "count": 26,
+      "localLinks": "OK",
+      "webpDimensionsAndMetadata": "OK"
+    },
+    "2024": {
+      "count": 50,
+      "localLinks": "OK",
+      "webpDimensionsAndMetadata": "OK"
+    },
+    "2025": {
+      "count": 47,
+      "localLinks": "OK",
+      "webpDimensionsAndMetadata": "OK"
+    },
+    "2026": {
+      "count": 99,
+      "localLinks": "OK",
+      "webpDimensionsAndMetadata": "OK"
+    }
+  },
+  "browser": "Non eseguito: eseguibile Chromium non disponibile nell’ambiente.",
+  "builder": {
+    "zip": "Esecuzione JavaScript e lettura indipendente Python: CRC, nomi, UTF-8 e contenuti OK",
+    "page": "Generazione pagina per anno nuovo e percorsi relativi: OK",
+    "imageEncodingInBrowser": "Da provare nel browser; Chromium non disponibile nell’ambiente"
+  },
+  "selection2026": "99 file esatti, nello stesso ordine del README",
+  "javascriptSyntax": "Tutti gli script esterni e incorporati: OK",
+  "visibleText": "Nessun nodo di testo visibile nelle quattro gallerie",
+  "publicDeployment": "Non eseguita: nessun accesso autenticato a GitHub disponibile"
+}

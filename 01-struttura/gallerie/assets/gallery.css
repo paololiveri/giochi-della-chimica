@@ -1,0 +1,31 @@
+/* Regole della galleria tratte da assets/restauro.css di Analitica 2015.
+   Solo il contenuto fotografico, senza intestazioni, didascalie o contatori. */
+:root { color-scheme: light; background: #fff; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; min-width: 0; }
+body { background: #fff; }
+.restauro-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 10px;
+  margin: 15px 0;
+  padding: 0;
+}
+.restauro-gallery a {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  background: #eee;
+  cursor: zoom-in;
+}
+.restauro-gallery img {
+  display: block;
+  width: 100%;
+  height: 145px;
+  object-fit: contain;
+}
+.restauro-gallery a:focus-visible { outline: 3px solid #2458a6; outline-offset: 2px; }
+@media (max-width: 767px) {
+  .restauro-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .restauro-gallery img { height: 110px; }
+}

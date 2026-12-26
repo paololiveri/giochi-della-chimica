@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prepara una nuova galleria</title>
+<style>
+[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;padding:32px 20px;font:16px/1.5 system-ui,sans-serif;background:#f4f6f8;color:#182a36}main{max-width:880px;margin:auto;background:white;border:1px solid #dfe5e9;border-radius:12px;padding:32px}h1{font-size:28px;line-height:1.2;margin-top:0}p{max-width:70ch}label{display:block;font-weight:600;margin-top:20px}input,button,textarea{font:inherit}input[type=number]{display:block;width:130px;padding:8px;margin-top:8px;border:1px solid #9faab3;border-radius:5px}input[type=file]{display:block;max-width:100%;margin-top:8px}button{border:0;border-radius:6px;padding:10px 18px;background:#1f5378;color:white;cursor:pointer}button:disabled{opacity:.5;cursor:wait}button.secondary{background:#e8eef3;color:#19354b}progress{width:100%;height:18px;margin-top:18px}#status{white-space:pre-line}#list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin:20px 0}#list li{border:1px solid #d5dee4;border-radius:6px;padding:8px;overflow:hidden}#list img{display:block;width:100%;height:110px;object-fit:cover}#list .name{display:block;font-size:12px;overflow-wrap:anywhere;margin:6px 0}#list button{padding:3px 10px;margin-right:5px;background:#e8eef3;color:#19354b}details{margin-top:20px}textarea{width:100%;min-height:130px;padding:12px}#download{display:inline-block;margin-top:12px;color:#164e78;font-weight:600}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.note{font-size:14px;color:#4e6070}@media(max-width:500px){body{padding:12px}main{padding:20px}}
+</style>
+</head>
+<body><main>
+<h1>Prepara una nuova galleria</h1>
+<p>Scegli l’anno e le fotografie da pubblicare. Questo strumento crea la cartella pronta per la repository: immagini alleggerite, miniature e pagina senza scritte. Funziona anche aprendo questo file direttamente dal computer.</p>
+<p class="note">Le fotografie vengono elaborate solo nel browser. Nessun caricamento automatico su GitHub e nessuna modifica agli originali.</p>
+<label for="year">Anno</label><input id="year" type="number" min="2023" max="2199" value="2027" required>
+<label for="files">Fotografie (JPG, PNG o WebP)</label><input id="files" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+<details><summary>Seleziona le foto usando un elenco di nomi</summary><p class="note">Facoltativo: incolla un nome completo per riga. L’elenco stabilisce anche l’ordine. Le foto non elencate saranno escluse; un nome mancante interrompe la preparazione.</p><textarea id="selection" placeholder="IMG_20270417_100000.jpg&#10;IMG_20270417_100100.jpg"></textarea><button class="secondary" id="applySelection" type="button">Applica elenco</button></details>
+<p id="count" aria-live="polite"></p>
+<ul id="list"></ul>
+<div class="actions"><button id="build" type="button" disabled>Crea ZIP della galleria</button><button id="sort" type="button" class="secondary" disabled>Riordina per nome</button></div>
+<progress id="progress" value="0" max="1" hidden></progress><p id="status" role="status" aria-live="polite"></p><a id="download" hidden></a>
+<details><summary>Come pubblicare la cartella creata</summary><ol><li>Estrai lo ZIP sul computer.</li><li>Nella repository GitHub carica la cartella <code>gallerie</code> (che contiene la nuova cartella dell’anno), con <code>index.html</code>, <code>album.json</code>, <code>photos</code> e <code>thumbs</code>. Se superi 100 file, carica separatamente le due sottocartelle, in gruppi di massimo 100 file.</li><li>Carica anche l’<code>index.html</code> nella radice dello ZIP se vuoi che l’indirizzo principale rimandi al nuovo anno.</li><li>L’indirizzo sarà lo stesso delle gallerie precedenti, cambiando soltanto l’anno finale. Nel blocco iframe SCI sostituisci l’anno nel link.</li></ol><p class="note">Occorre che la repository contenga già la cartella condivisa <code>gallerie/assets</code> e che GitHub Pages sia attivo. Se aggiorni una galleria già esistente con meno immagini, elimina dalla cartella pubblicata i vecchi file non più necessari.</p></details>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+let files = [], originals = [], previewUrls = [], downloadUrl;
+const collator = new Intl.Collator('it', {numeric: true, sensitivity: 'base'});
+function renderList() {
+  previewUrls.forEach(URL.revokeObjectURL); previewUrls = [];
+  $('list').replaceChildren();
+  files.forEach((file, i) => {
+    const li = document.createElement('li');
+    const image = document.createElement('img');
+    const url = URL.createObjectURL(file); previewUrls.push(url);
+    image.src = url; image.alt = ''; image.loading = 'lazy';
+    const name = document.createElement('span'); name.className = 'name'; name.textContent = file.name;
+    li.append(image, name);
+    [['←', 'Sposta prima', -1], ['→', 'Sposta dopo', 1], ['×', 'Escludi', 0]].forEach(([symbol, label, step]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = symbol; b.setAttribute('aria-label', label + ' ' + file.name);
+      b.disabled = step < 0 && i === 0 || step > 0 && i === files.length - 1;
+      b.onclick = () => { if (!step) files.splice(i, 1); else [files[i], files[i+step]] = [files[i+step], files[i]]; renderList(); };
+      li.append(b);
+    });
+    $('list').append(li);
+  });
+  $('count').textContent = files.length ? `${files.length} fotografie. Usa le frecce per cambiarne l’ordine o × per escluderne una.` : '';
+  $('build').disabled = $('sort').disabled = !files.length;
+}
+$('files').onchange = () => {
+  originals = Array.from($('files').files).filter(f => /\.(jpe?g|png|webp)$/i.test(f.name));
+  files = [...originals].sort((a,b) => collator.compare(a.name,b.name));
+  $('status').textContent = ''; $('download').hidden = true; renderList();
+};
+$('sort').onclick = () => { files.sort((a,b) => collator.compare(a.name,b.name)); renderList(); };
+$('applySelection').onclick = () => {
+  const names = $('selection').value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+  const unique = new Set(names);
+  const missing = names.filter(n => !originals.some(f => f.name === n));
+  if (!names.length || unique.size !== names.length || missing.length) {
+    $('status').textContent = missing.length ? 'File non selezionati: ' + missing.join(', ') : 'Inserisci un elenco senza righe duplicate.'; return;
+  }
+  files = names.map(name => originals.find(f => f.name === name)); renderList(); $('status').textContent = 'Selezione applicata.';
+};
+function galleryPage(year, photos) {
+  const cards = photos.map((p,i) => `<a href="photos/${p.file}" aria-label="Apri fotografia ${i+1}"><img src="thumbs/${p.file}" width="${p.thumbWidth}" height="${p.thumbHeight}" alt="" loading="${i<8?'eager':'lazy'}" decoding="async"></a>`).join('\n');
+  return `<!doctype html>\n<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>Giochi della Chimica — Liguria ${year}</title><link rel="stylesheet" href="../assets/gallery.css"><link rel="stylesheet" href="../assets/viewer.css"><script defer src="../assets/viewer.js"><\/script><script defer src="../assets/gallery.js"><\/script></head><body><main class="restauro-gallery" aria-label="Galleria fotografica ${year}">${cards}</main></body></html>\n`;
+}
+const crcTable = Array.from({length:256}, (_,n) => { let c=n; for(let k=0;k<8;k++) c=c&1?0xedb88320^(c>>>1):c>>>1; return c>>>0; });
+function crc32(data) { let crc=0xffffffff; for(const b of data) crc=crcTable[(crc^b)&255]^(crc>>>8); return (crc^0xffffffff)>>>0; }
+function zip(entries) {
+  const encoder = new TextEncoder(), chunks=[], central=[]; let offset=0, centralLength=0;
+  for(const entry of entries) {
+    const name=encoder.encode(entry.name), data=entry.data, crc=crc32(data);
+    const local=new Uint8Array(30+name.length), l=new DataView(local.buffer);
+    l.setUint32(0,0x04034b50,true); l.setUint16(4,20,true); l.setUint16(6,0x800,true); l.setUint16(12,33,true); l.setUint32(14,crc,true); l.setUint32(18,data.length,true); l.setUint32(22,data.length,true); l.setUint16(26,name.length,true); local.set(name,30);
+    chunks.push(local,data);
+    const record=new Uint8Array(46+name.length), c=new DataView(record.buffer);
+    c.setUint32(0,0x02014b50,true); c.setUint16(4,20,true); c.setUint16(6,20,true); c.setUint16(8,0x800,true); c.setUint16(14,33,true); c.setUint32(16,crc,true); c.setUint32(20,data.length,true); c.setUint32(24,data.length,true); c.setUint16(28,name.length,true); c.setUint32(42,offset,true); record.set(name,46);
+    central.push(record); centralLength+=record.length; offset+=local.length+data.length;
+    if(offset>0xffffffff) throw new Error('Archivio troppo grande: suddividi la galleria.');
+  }
+  const end=new Uint8Array(22), e=new DataView(end.buffer);
+  e.setUint32(0,0x06054b50,true); e.setUint16(8,entries.length,true); e.setUint16(10,entries.length,true); e.setUint32(12,centralLength,true); e.setUint32(16,offset,true);
+  return new Blob([...chunks,...central,end],{type:'application/zip'});
+}
+async function resize(bitmap, limit, quality) {
+  const ratio=Math.min(1,limit/Math.max(bitmap.width,bitmap.height));
+  const canvas=document.createElement('canvas'); canvas.width=Math.round(bitmap.width*ratio); canvas.height=Math.round(bitmap.height*ratio);
+  const context=canvas.getContext('2d',{alpha:false}); context.fillStyle='white'; context.fillRect(0,0,canvas.width,canvas.height); context.drawImage(bitmap,0,0,canvas.width,canvas.height);
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',quality));
+  if(!blob || blob.type!=='image/webp') throw new Error('Questo browser non esporta WebP. Apri lo strumento con Edge, Chrome o Firefox aggiornato.');
+  return {data:new Uint8Array(await blob.arrayBuffer()), width:canvas.width, height:canvas.height};
+}
+$('build').onclick = async () => {
+  const year=Number($('year').value);
+  if(!Number.isInteger(year)||year<2023||year>2199||!files.length) { $('status').textContent='Controlla anno e selezione delle foto.'; return; }
+  const snapshot=[...files], controls=Array.from(document.querySelectorAll('input,button,textarea'));
+  const states=controls.map(c=>c.disabled); controls.forEach(c=>c.disabled=true);
+  $('progress').hidden=false; $('progress').max=snapshot.length; $('progress').value=0; $('download').hidden=true;
+  const entries=[], photos=[], encoder=new TextEncoder();
+  const addText=(name,text)=>entries.push({name,data:encoder.encode(text)});
+  try {
+    for(let i=0;i<snapshot.length;i++) {
+      const file=snapshot[i]; $('status').textContent=`Preparazione ${i+1} di ${snapshot.length}: ${file.name}`;
+      const bitmap=await createImageBitmap(file,{imageOrientation:'from-image'});
+      const full=await resize(bitmap,2048,.85), thumb=await resize(bitmap,640,.78), name=String(i+1).padStart(3,'0')+'.webp';
+      photos.push({file:name,original:file.name,originalWidth:bitmap.width,originalHeight:bitmap.height,width:full.width,height:full.height,thumbWidth:thumb.width,thumbHeight:thumb.height,bytes:full.data.length,thumbBytes:thumb.data.length});
+      bitmap.close(); entries.push({name:`gallerie/${year}/photos/${name}`,data:full.data},{name:`gallerie/${year}/thumbs/${name}`,data:thumb.data});
+      $('progress').value=i+1;
+    }
+    addText(`gallerie/${year}/index.html`,galleryPage(year,photos));
+    addText(`gallerie/${year}/album.json`,JSON.stringify({year,photos},null,2)+'\n');
+    addText('index.html',`<!doctype html><html lang="it"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=gallerie/${year}/"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Giochi della Chimica — Liguria</title></head><body></body></html>\n`);
+    addText('gallerie/index.html', `<!doctype html><html lang="it"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=${year}/"><title>Gallerie dei Giochi della Chimica</title></head><body></body></html>\n`);
+    const blob=zip(entries); if(downloadUrl) URL.revokeObjectURL(downloadUrl); downloadUrl=URL.createObjectURL(blob);
+    $('download').href=downloadUrl; $('download').download=`galleria-${year}.zip`; $('download').textContent=`Scarica galleria-${year}.zip (${(blob.size/1e6).toFixed(1)} MB)`; $('download').hidden=false;
+    $('status').textContent=`Pronta: ${photos.length} foto. Scarica lo ZIP, estrailo e carica la cartella gallerie nella radice della repository esistente.`;
+  } catch(error) { $('status').textContent='Preparazione interrotta: '+error.message+'\nNessun archivio parziale è stato creato.'; }
+  finally { controls.forEach((c,i)=>c.disabled=states[i]); }
+};
+</script>
+</body></html>

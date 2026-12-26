@@ -1,0 +1,48 @@
+{
+  "2023": {
+    "photos": 26,
+    "originalBytes": 5805635,
+    "webBytes": 4352646,
+    "thumbnailBytes": 776518,
+    "duplicatesRemoved": [],
+    "excludedBySelection": []
+  },
+  "2024": {
+    "photos": 50,
+    "originalBytes": 283093841,
+    "webBytes": 13393794,
+    "thumbnailBytes": 1642080,
+    "duplicatesRemoved": [],
+    "excludedBySelection": []
+  },
+  "2025": {
+    "photos": 47,
+    "originalBytes": 228103725,
+    "webBytes": 10034778,
+    "thumbnailBytes": 1895444,
+    "duplicatesRemoved": [
+      {
+        "excluded": "g99.jpg",
+        "sameAs": "1743975992889.jpg"
+      }
+    ],
+    "excludedBySelection": []
+  },
+  "2026": {
+    "photos": 99,
+    "originalBytes": 565038967,
+    "webBytes": 20201368,
+    "thumbnailBytes": 3295558,
+    "duplicatesRemoved": [],
+    "excludedBySelection": [
+      "IMG_20260418_115941.jpg",
+      "IMG_20260418_115942.jpg",
+      "IMG_20260418_115944.jpg",
+      "IMG_20260418_115945.jpg",
+      "IMG_20260418_115949.jpg",
+      "IMG_20260418_115951.jpg",
+      "IMG_20260418_115951_1.jpg",
+      "IMG_20260418_120027.jpg"
+    ]
+  }
+}
