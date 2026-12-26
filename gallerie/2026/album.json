@@ -240,6 +240,21 @@
       "thumbBytes": 27720
     },
     {
+      "file": "IMG_20260418_112045.webp",
+      "original": "IMG_20260418_112045.JPG",
+      "sourceOriginal": "DSCF0772.JPG",
+      "archive": "ADDENDUM_RINOMINANDUM.zip",
+      "sha256Original": "b0f738beaa37c08cdcd1b631faa1af07940666f0d1835c2771415914bb1f456d",
+      "originalWidth": 6240,
+      "originalHeight": 4160,
+      "width": 2048,
+      "height": 1365,
+      "thumbWidth": 640,
+      "thumbHeight": 427,
+      "bytes": 157598,
+      "thumbBytes": 22180
+    },
+    {
       "file": "018.webp",
       "original": "IMG_20260418_112046.jpg",
       "archive": "GdCh2026_gallery_01.zip",
@@ -282,6 +297,21 @@
       "thumbBytes": 26202
     },
     {
+      "file": "IMG_20260418_112102.webp",
+      "original": "IMG_20260418_112102.JPG",
+      "sourceOriginal": "DSCF0775.JPG",
+      "archive": "ADDENDUM_RINOMINANDUM.zip",
+      "sha256Original": "80ebb90142f035ececb19de808d27f53764e83e3f5b0a2d76f1aec170807fc66",
+      "originalWidth": 6240,
+      "originalHeight": 4160,
+      "width": 2048,
+      "height": 1365,
+      "thumbWidth": 640,
+      "thumbHeight": 427,
+      "bytes": 231728,
+      "thumbBytes": 32616
+    },
+    {
       "file": "021.webp",
       "original": "IMG_20260418_112352.jpg",
       "archive": "GdCh2026_gallery_01.zip",
@@ -322,6 +352,21 @@
       "thumbHeight": 640,
       "bytes": 104878,
       "thumbBytes": 18654
+    },
+    {
+      "file": "IMG_20260418_112412.webp",
+      "original": "IMG_20260418_112412.JPG",
+      "sourceOriginal": "DSCF0782.JPG",
+      "archive": "ADDENDUM_RINOMINANDUM.zip",
+      "sha256Original": "df91fff19c91eb7eb5e30cd6e71c0b3f56312cf4561e38f6cab04eeb5086ff96",
+      "originalWidth": 6240,
+      "originalHeight": 4160,
+      "width": 2048,
+      "height": 1365,
+      "thumbWidth": 640,
+      "thumbHeight": 427,
+      "bytes": 224034,
+      "thumbBytes": 31130
     },
     {
       "file": "024.webp",
@@ -646,6 +691,21 @@
       "thumbBytes": 42544
     },
     {
+      "file": "IMG_20260418_114100.webp",
+      "original": "IMG_20260418_114100.JPG",
+      "sourceOriginal": "DSCF0837.JPG",
+      "archive": "ADDENDUM_RINOMINANDUM.zip",
+      "sha256Original": "a795a6e4fc4dde5f0c32029a02a79f53c86ce2baf520bba06b6280a14f791e62",
+      "originalWidth": 6240,
+      "originalHeight": 4160,
+      "width": 2048,
+      "height": 1365,
+      "thumbWidth": 640,
+      "thumbHeight": 427,
+      "bytes": 254002,
+      "thumbBytes": 34876
+    },
+    {
       "file": "047.webp",
       "original": "IMG_20260418_114111.jpg",
       "archive": "GdCh2026_gallery_01.zip",
@@ -658,6 +718,21 @@
       "thumbHeight": 480,
       "bytes": 221740,
       "thumbBytes": 38222
+    },
+    {
+      "file": "IMG_20260418_114112.webp",
+      "original": "IMG_20260418_114112.JPG",
+      "sourceOriginal": "DSCF0841.JPG",
+      "archive": "ADDENDUM_RINOMINANDUM.zip",
+      "sha256Original": "36375b5db172e85e12481811f1dab85336d13dd833c389ca2aaaf8be673be614",
+      "originalWidth": 6240,
+      "originalHeight": 4160,
+      "width": 2048,
+      "height": 1365,
+      "thumbWidth": 640,
+      "thumbHeight": 427,
+      "bytes": 192010,
+      "thumbBytes": 33958
     },
     {
       "file": "048.webp",
@@ -702,6 +777,21 @@
       "thumbBytes": 43306
     },
     {
+      "file": "IMG_20260418_114158.webp",
+      "original": "IMG_20260418_114158.JPG",
+      "sourceOriginal": "DSCF0846.JPG",
+      "archive": "ADDENDUM_RINOMINANDUM.zip",
+      "sha256Original": "85e89fe3539f0c8749c39058ccccd8bb2cea01dcc8f473a0963c2bc477ca2da4",
+      "originalWidth": 6240,
+      "originalHeight": 4160,
+      "width": 2048,
+      "height": 1365,
+      "thumbWidth": 640,
+      "thumbHeight": 427,
+      "bytes": 184982,
+      "thumbBytes": 31554
+    },
+    {
       "file": "051.webp",
       "original": "IMG_20260418_114215.jpg",
       "archive": "GdCh2026_gallery_01.zip",
@@ -714,6 +804,21 @@
       "thumbHeight": 480,
       "bytes": 292158,
       "thumbBytes": 43104
+    },
+    {
+      "file": "IMG_20260418_114215b.webp",
+      "original": "IMG_20260418_114215b.JPG",
+      "sourceOriginal": "DSCF0851.JPG",
+      "archive": "ADDENDUM_RINOMINANDUM.zip",
+      "sha256Original": "3bb70b99b2ed79e330331350cd4329264f37cb25779c8a59df96485ca2fffe9c",
+      "originalWidth": 6240,
+      "originalHeight": 4160,
+      "width": 2048,
+      "height": 1365,
+      "thumbWidth": 640,
+      "thumbHeight": 427,
+      "bytes": 191804,
+      "thumbBytes": 33032
     },
     {
       "file": "052.webp",
@@ -1358,6 +1463,21 @@
       "thumbHeight": 640,
       "bytes": 251384,
       "thumbBytes": 39062
+    },
+    {
+      "file": "IMG_20260418_121330.webp",
+      "original": "IMG_20260418_121330.jpg",
+      "sourceOriginal": "ZZZ.webp",
+      "archive": "allegato singolo",
+      "sha256Original": "5352ed286575cfadd9319e25a95fb992a9e6b9d6dcf7ccdf8bbfd3399b597e8d",
+      "originalWidth": 1200,
+      "originalHeight": 893,
+      "width": 1200,
+      "height": 893,
+      "thumbWidth": 640,
+      "thumbHeight": 476,
+      "bytes": 103570,
+      "thumbBytes": 30818
     },
     {
       "file": "098.webp",
